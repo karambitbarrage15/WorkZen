@@ -1,0 +1,32 @@
+# Python virtual environments & caches
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# SQLite transient/test files
+*.db-journal
+*.db-wal
+*.db-shm
+test_*.db
+tmp_*.db
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+
+# Environment & OS artifacts
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log
