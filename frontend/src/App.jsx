@@ -10,7 +10,13 @@ import {
   startSession,
 } from "./api/sessionsApi";
 import HistorySection from "./components/HistorySection";
-import { AlertIcon, ArrowRightIcon, BrandMark, RefreshIcon } from "./components/Icons";
+import {
+  AlertIcon,
+  ArrowRightIcon,
+  BrandMark,
+  RefreshIcon,
+  TerrainBackground,
+} from "./components/Icons";
 import LandingPage from "./components/LandingPage";
 import OpenSessions from "./components/OpenSessions";
 import ScheduleForm from "./components/ScheduleForm";
@@ -273,6 +279,7 @@ export default function App() {
 
   return (
     <div className="workspace-root">
+      <TerrainBackground />
       <header className="topbar">
         <div className="topbar-inner">
           <div className="topbar-left">
