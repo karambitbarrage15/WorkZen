@@ -9,7 +9,8 @@ import {
   startSession,
 } from "./api/sessionsApi";
 import HistorySection from "./components/HistorySection";
-import { AlertIcon, BrandMark, RefreshIcon } from "./components/Icons";
+import { AlertIcon, ArrowRightIcon, BrandMark, RefreshIcon } from "./components/Icons";
+import LandingPage from "./components/LandingPage";
 import OpenSessions from "./components/OpenSessions";
 import ScheduleForm from "./components/ScheduleForm";
 
@@ -25,7 +26,20 @@ const EMPTY_SUMMARY = {
   completion_ratio: 0,
 };
 
+function resolveRouteFromPath(pathname) {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  if (normalized === "/app" || normalized === "/tracker") {
+    return "tracker";
+  }
+  return "landing";
+}
+
 export default function App() {
+  const [route, setRoute] = useState(() =>
+    typeof window !== "undefined"
+      ? resolveRouteFromPath(window.location.pathname)
+      : "landing"
+  );
   const [sessions, setSessions] = useState([]);
   const [summary, setSummary] = useState(EMPTY_SUMMARY);
   const [loading, setLoading] = useState(true);
@@ -33,6 +47,28 @@ export default function App() {
   const [banner, setBanner] = useState(null);
   const [pendingIds, setPendingIds] = useState({});
   const [nowMs, setNowMs] = useState(() => Date.now());
+
+  const navigateTo = useCallback((nextPath) => {
+    const targetRoute = resolveRouteFromPath(nextPath);
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname !== nextPath
+    ) {
+      window.history.pushState({}, "", nextPath);
+    }
+    setRoute(targetRoute);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(resolveRouteFromPath(window.location.pathname));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   const loadSessions = useCallback(async ({ silent = false } = {}) => {
     if (!silent) {
@@ -146,6 +182,7 @@ export default function App() {
         text: `Scheduled "${created.title}" (${created.scheduled_duration} min).`,
       });
       await loadSessions({ silent: true });
+      return created;
     } catch (error) {
       const normalized = normalizeApiError(error);
       if (normalized.shouldReload) {
@@ -153,6 +190,12 @@ export default function App() {
       }
       throw normalized;
     }
+  }
+
+  async function handleQuickSchedule(payload) {
+    const created = await handleCreate(payload);
+    navigateTo("/app");
+    return created;
   }
 
   async function runSessionMutation(sessionId, actionFn, successLabel) {
@@ -183,15 +226,52 @@ export default function App() {
     }
   }
 
+  function handleNavClick(event, targetPath) {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    event.preventDefault();
+    navigateTo(targetPath);
+  }
+
   return (
     <div className="workspace-root">
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand-lockup">
-            <BrandMark size={18} />
-            <div className="brand-copy">
-              <h1>Deep Work Session Tracker</h1>
-            </div>
+          <div className="topbar-left">
+            <a
+              href="/"
+              className="brand-lockup"
+              onClick={(e) => handleNavClick(e, "/")}
+            >
+              <BrandMark size={18} />
+              <span className="brand-name">Deep Work Session Tracker</span>
+            </a>
+
+            <nav className="topbar-nav" aria-label="Primary navigation">
+              <a
+                href="/"
+                className={`nav-link ${route === "landing" ? "nav-link-active" : ""}`}
+                onClick={(e) => handleNavClick(e, "/")}
+                aria-current={route === "landing" ? "page" : undefined}
+              >
+                Overview
+              </a>
+              <a
+                href="/app"
+                className={`nav-link ${route === "tracker" ? "nav-link-active" : ""}`}
+                onClick={(e) => handleNavClick(e, "/app")}
+                aria-current={route === "tracker" ? "page" : undefined}
+              >
+                Tracker
+              </a>
+            </nav>
           </div>
 
           <div className="topbar-controls">
@@ -214,21 +294,32 @@ export default function App() {
               </span>
             </span>
 
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => loadSessions()}
-              disabled={loading}
-            >
-              <RefreshIcon spinning={loading} />
-              <span>{loading ? "Refreshing..." : "Refresh"}</span>
-            </button>
+            {route === "landing" ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => navigateTo("/app")}
+              >
+                <span>Open Tracker</span>
+                <ArrowRightIcon size={14} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => loadSessions()}
+                disabled={loading}
+              >
+                <RefreshIcon spinning={loading} />
+                <span>{loading ? "Refreshing..." : "Refresh"}</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
 
       <div className="workspace-container">
-        {banner && (
+        {banner && route === "tracker" && (
           <div
             className={`banner ${banner.type === "error" ? "banner-error" : "banner-info"}`}
             role="status"
@@ -249,7 +340,18 @@ export default function App() {
           </div>
         )}
 
-        {loading && sessions.length === 0 ? (
+        {route === "landing" ? (
+          <LandingPage
+            openSessions={openSessions}
+            activeSession={activeSession}
+            summary={summary}
+            nowMs={nowMs}
+            loading={loading}
+            serviceUnavailable={serviceUnavailable}
+            onLaunchTracker={() => navigateTo("/app")}
+            onQuickSchedule={handleQuickSchedule}
+          />
+        ) : loading && sessions.length === 0 ? (
           <main className="loading-grid" aria-busy="true">
             <div className="panel skeleton-panel">
               <div className="skeleton-line skeleton-lg" />

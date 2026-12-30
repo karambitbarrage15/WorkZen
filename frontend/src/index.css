@@ -102,23 +102,67 @@ body {
   gap: 16px;
 }
 
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
 .brand-lockup {
   display: flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
+  text-decoration: none;
 }
 
 .brand-lockup svg {
   flex-shrink: 0;
 }
 
-.brand-copy h1 {
+.brand-name {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.nav-link-active {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.nav-link:focus-visible,
+.brand-lockup:focus-visible,
+.inline-link-btn:focus-visible,
+.code-tab:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
 }
 
 .topbar-controls {
@@ -222,7 +266,13 @@ body {
     gap: 8px 12px;
   }
 
-  .brand-copy h1 {
+  .topbar-left {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-name {
     font-size: 1rem;
   }
 }
@@ -1152,4 +1202,389 @@ input:focus-visible,
 
 .skeleton-sm {
   width: 38%;
+}
+
+/* Landing Page (Persuade Surface inside DESIGN.md Redis World) */
+.landing-main {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-top: 16px;
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.hero-accent {
+  color: var(--crimson);
+}
+
+.hero-lead {
+  margin: 0 0 26px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-cta-row a.btn {
+  text-decoration: none;
+}
+
+.hero-proof-strip {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.proof-cell {
+  background: var(--bg-surface);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.proof-cell dt {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.proof-cell dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--volt);
+}
+
+.proof-note {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.console-telemetry {
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  margin-bottom: 16px;
+}
+
+.console-session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.console-session-title {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.console-clock-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.console-clock {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--volt);
+}
+
+.console-submeta {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.inline-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--crimson);
+  font-family: var(--font-ui);
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quick-submit-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.quick-duration-input {
+  max-width: 108px;
+}
+
+.quick-submit-btn {
+  flex: 1;
+}
+
+/* Rules Ledger Section */
+.landing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-intro h2 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.section-intro p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 65ch;
+}
+
+.rules-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.rule-column {
+  background: var(--bg-surface);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.rule-token {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--volt);
+  white-space: nowrap;
+}
+
+.rule-column h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rule-column p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.rule-trace {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-size: 0.78rem;
+  color: var(--cyan);
+}
+
+/* Developer SDK Split Section */
+.sdk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sdk-copy h2 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sdk-copy p {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.sdk-copy code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--text-primary);
+}
+
+.sdk-bullets {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.sdk-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.code-console {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.code-console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.code-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.code-tab {
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-tab-active {
+  background: var(--crimson-fill);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #DCE9EF;
+}
+
+/* Anchored Closing CTA */
+.closing-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.closing-cta h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.closing-actions a.btn {
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .landing-hero,
+  .sdk-split,
+  .rules-ledger {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-left {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-proof-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-submit-row {
+    flex-direction: column;
+  }
+
+  .quick-duration-input {
+    max-width: none;
+  }
 }

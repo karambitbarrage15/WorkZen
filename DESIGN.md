@@ -20,6 +20,12 @@ colors:
   amber: "#FBBF24"
   emerald: "#2EE59D"
 typography:
+  display:
+    fontFamily: "Space Grotesk, system-ui, -apple-system, sans-serif"
+    fontSize: "clamp(2.25rem, 4.2vw, 3.35rem)"
+    fontWeight: 700
+    lineHeight: 1.07
+    letterSpacing: "-0.03em"
   headline:
     fontFamily: "Space Grotesk, system-ui, -apple-system, sans-serif"
     fontSize: "1.125rem"
@@ -150,8 +156,9 @@ A dark oceanic teal palette calibrated for long-focus legibility, pairing cool s
 **Measurement / Data Font:** `JetBrains Mono` (self-hosted variable WOFF2) with `font-variant-numeric: tabular-nums` (`tnum`) reserved strictly for clocks, timestamps, duration inputs, pause counters, and metric figures.
 
 ### Hierarchy
-- **Headline (`h1`)** (`700`, `1.125rem`, line-height `1.5`, tracking `-0.02em`): Top bar application title, left-aligned directly with the primary panel heading below it (`48px` desktop inset).
-- **Section Title (`h2`)** (`700`, `1.05rem`, line-height `1.5`, tracking `-0.015em`): Panel headers (`Open Sessions`, `Schedule a Deep Work Session`, `Productivity Summary`, `History & Session Ledger`).
+- **Display (`hero-title`)** (`700`, `clamp(2.25rem, 4.2vw, 3.35rem)`, line-height `1.07`, tracking `-0.03em`): Landing hero thesis headline (`Focus tracking that enforces your plan.`).
+- **Headline (`brand-name`)** (`700`, `1.125rem`, line-height `1.5`, tracking `-0.02em`): Top bar application title (`Deep Work Session Tracker`, `1rem` below `640px`), paired with flush-aligned `<BrandMark size={18} />` (`viewBox="3.9 2.5 24.2 26.5"`).
+- **Section Title (`h2`)** (`700`, `1.05rem` in tracker panels; `1.5rem–1.6rem` on landing sections, line-height `1.5`, tracking `-0.02em`): Panel and landing section headings.
 - **Body** (`400`, `0.9375rem`, line-height `1.5`): Form inputs, descriptions, and empty-state guidance (`65ch` max measure).
 - **Label** (`600`, `0.84rem`, line-height `1.5`): Form labels, buttons, and filter pills.
 - **Mono Clock** (`700`, `1.45rem`, line-height `1.5`, tracking `-0.02em`, `tnum`): Live `MM:SS` countdown timer inside an active session.
@@ -162,6 +169,8 @@ A dark oceanic teal palette calibrated for long-focus legibility, pairing cool s
 Centered `1240px` workspace container (`24px` horizontal padding on desktop, `16px` below `960px`) beneath a sticky full-bleed `topbar`. Desktop (`> 960px`) splits the first row into `minmax(0, 1.4fr) minmax(320px, 0.9fr)` with `20px` grid gaps (`Open Sessions` on the left, `Schedule a Deep Work Session` on the right), followed by full-width `Productivity Summary` and `History & Session Ledger` panels (`grid-column: 1 / -1`). Below `960px`, panels collapse into a single vertical stack.
 
 Within `Productivity Summary`, `.stats-ledger` switches cleanly from a 7-column hairline grid on desktop (`1px` gap over `#163341` background) to `3` columns (`<= 960px`) and `2` columns (`<= 540px`) with `Completion Rate` spanning `1 / -1` so no orphan empty cell appears. Below `720px`, `History & Session Ledger` converts table rows into right-aligned key-value blocks via `data-label` attributes.
+
+On `/` (`LandingPage`), the Persuade surface reuses the exact `1240px` shell (`56px` vertical section spacing): a `1.08fr / 0.92fr` hero split (`40px` gap) pairing the headline, CTAs, and 3-cell `.hero-proof-strip` beside the live `.hero-console` Quick-Start form; a 3-column `.rules-ledger` (`1px` `#163341` grid dividers); a `0.92fr / 1.08fr` `.sdk-split` with `.code-console`; and an anchored `.closing-cta` panel. All multi-column landing grids stack cleanly at `<= 960px`.
 
 ## Elevation & Depth
 
@@ -182,6 +191,9 @@ Sharp functional geometry:
 - **Form Inputs & Preset Chips**: Recessed `#06131A` inputs (`1px solid #2D4754`, `5px` radius, `9px 11px` padding); invalid fields show `1px solid #FF4438` with `#FF8A80` inline alert copy; `25m / 50m / 90m` chips highlight selected presets in `#351D22` + `#FF4438`.
 - **Open Sessions & Horizon Grace Rail**: Active and paused sessions sit directly inside `.focus-bench` separated by `1px` bottom hairlines (never nested cards). Active sessions display a `#06131A` inset `.telemetry-block` with a `1.45rem` Volt Lime countdown and an `8px` Horizon Grace Rail marking planned completion (`~90.91%`) ahead of the `10%` overdue cutoff.
 - **Status Badges**: Monospace uppercase `4px` badges (`scheduled`, `active`, `paused`, `completed`, `overdue`, `interrupted`, `abandoned`) tinted consistently by semantic hue.
+- **Top Navigation Bar (`.topbar`, `.topbar-nav`, `.nav-link`)**: Sticky `#07151D` bar at `96%` opacity with `Overview` (`/`) and `Tracker` (`/app`) SPA route links (`#0D212C` + `1px solid #163341` active state), live connection pill (`.live-pill`), and contextual action button (`Open Tracker` on `/` or `Refresh` on `/app`).
+- **Proof Strip & Rules Ledger (`.hero-proof-strip`, `.rules-ledger`, `.rule-head`)**: Flat `#0D212C` multi-column grids separated by `1px` `#163341` gutters; each rule places its `h3` heading first with an inline Volt Lime rule tag right beside it (`.rule-token`, never an eyebrow above the heading) and a recessed `#06131A` monospace trace line below.
+- **Interactive SDK / Contract Console (`.code-console`, `.code-tab`)**: Recessed `#06131A` panel (`1px solid #163341`, `8px` radius) with `#0D212C` header bar, `Python SDK` / `HTTP Contract` tabs (`#351D22` + `#FF4438` when active), Copy button, and horizontally scrollable `0.82rem` JetBrains Mono block.
 - **Closed Session Outcomes Bar Chart**: Four proportional vertical CSS bars inside `92px` `#0B1E28` tracks separated from the summary ledger by a top hairline rule (never a nested box), displaying exact numeric counts above each column.
 
 ## Do's and Don'ts
@@ -189,7 +201,7 @@ Sharp functional geometry:
 ### Do:
 - **Do** use `Space Grotesk` for all UI copy and restrict `JetBrains Mono` (`tabular-nums`) to live timers, counts, durations, and timestamps.
 - **Do** keep panels flat (`#0D212C`, `1px solid #163341`, `0` box-shadow) and separate internal sections with hairline dividers instead of nested cards.
-- **Do** align the top bar `h1` edge directly with the primary panel heading (`24px` container padding + `24px` left rail on desktop).
+- **Do** keep the top bar `BrandMark` icon flush-aligned (`viewBox="3.9 2.5 24.2 26.5"`) with the primary hero/content edge on desktop (`24px` container padding) and prevent `.brand-name` line wrapping on narrow viewports.
 - **Do** use full `1px` perimeter borders on banners, notices, and badges rather than single-sided accent stripes.
 
 ### Don't:

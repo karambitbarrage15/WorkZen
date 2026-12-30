@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T17:30:00Z",
+  "generatedAt": "2026-12-30T19:00:00Z",
   "title": "Design System: WorkZen — Deep Work Session Tracker",
   "extensions": {
     "colorMeta": {
@@ -96,13 +96,17 @@
       }
     },
     "typographyMeta": {
+      "display": {
+        "displayName": "Landing Hero Display",
+        "purpose": "Persuade hero thesis headline on the landing page."
+      },
       "headline": {
-        "displayName": "Topbar Headline",
-        "purpose": "Single-line application header aligned with the primary focus bench."
+        "displayName": "Topbar Brand Title",
+        "purpose": "Single-line application header title beside flush BrandMark."
       },
       "section-title": {
-        "displayName": "Panel Section Heading",
-        "purpose": "Section headings for Open Sessions, Scheduler, Summary, and History."
+        "displayName": "Panel & Landing Section Heading",
+        "purpose": "Section headings for Landing modules, Open Sessions, Scheduler, Summary, and History."
       },
       "body": {
         "displayName": "Body & Controls",
@@ -203,6 +207,22 @@
       "description": "Inset telemetry bar comparing elapsed duration against planned end and the +10% overdue threshold.",
       "html": "<div class=\"ds-horizon\"><div class=\"ds-horizon-fill\" style=\"width:62%\"></div><div class=\"ds-horizon-marker\" style=\"left:90.91%\"></div></div>",
       "css": ".ds-horizon { position: relative; height: 8px; border-radius: 999px; background: #132C39; overflow: hidden; } .ds-horizon-fill { height: 100%; border-radius: 999px; background: #DCFF1E; } .ds-horizon-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #F5F9FA; opacity: 0.65; }"
+    },
+    {
+      "name": "Rules Ledger Column",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline-separated server rule cell pairing heading-first typography with inline Volt Lime limit tag and trace block.",
+      "html": "<div class=\"ds-rule-col\"><div class=\"ds-rule-head\"><h3 class=\"ds-rule-title\">Bounded interruption tracking</h3><span class=\"ds-rule-token\">MAX 3 PAUSES</span></div><code class=\"ds-rule-trace\">active -&gt; pause #4 -&gt; interrupted</code></div>",
+      "css": ".ds-rule-col { background: #0D212C; border: 1px solid #163341; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-family: 'Space Grotesk', sans-serif; } .ds-rule-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; } .ds-rule-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: #F5F9FA; } .ds-rule-token { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: #DCFF1E; } .ds-rule-trace { padding: 8px 10px; border-radius: 4px; border: 1px solid #163341; background: #06131A; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #38BDF8; }"
+    },
+    {
+      "name": "SDK Code Console",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Tabbed Python SDK and HTTP Contract preview console with recessed #06131A code body.",
+      "html": "<div class=\"ds-console\"><div class=\"ds-console-bar\"><button class=\"ds-console-tab ds-console-tab-active\">Python SDK</button><button class=\"ds-console-tab\">HTTP Contract</button></div><pre class=\"ds-console-pre\"><code>api.create_session(...)</code></pre></div>",
+      "css": ".ds-console { border: 1px solid #163341; border-radius: 8px; background: #06131A; overflow: hidden; } .ds-console-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #163341; background: #0D212C; } .ds-console-tab { padding: 5px 11px; border-radius: 4px; border: 1px solid #163341; background: #06131A; color: #B6C7CF; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; } .ds-console-tab-active { background: #351D22; border-color: #FF4438; color: #FFFFFF; } .ds-console-pre { margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #DCE9EF; }"
     }
   ],
   "narrative": {
@@ -229,7 +249,7 @@
     "dos": [
       "Do use Space Grotesk for all UI copy and restrict JetBrains Mono (tabular-nums) to live timers, counts, durations, and timestamps.",
       "Do keep panels flat (#0D212C, 1px solid #163341, 0 box-shadow) and separate internal sections with hairline dividers instead of nested cards.",
-      "Do align the top bar h1 edge directly with the primary panel heading (24px container padding + 24px left rail on desktop).",
+      "Do keep the top bar BrandMark icon flush-aligned (viewBox=\"3.9 2.5 24.2 26.5\") with the primary hero/content edge on desktop (24px container padding) and prevent .brand-name line wrapping on narrow viewports.",
       "Do use full 1px perimeter borders on banners, notices, and badges rather than single-sided accent stripes."
     ],
     "donts": [
@@ -241,6 +261,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "adb3ef3bee2f3231fb3437977160f950fa90bece59514ab6ba3d422d883d88a4"
+    "digest": "b5f8235bca2c971c69cda2cc9ce8b91788ba3ee46aa72db85ac960be7fbad1f7"
   }
 }
