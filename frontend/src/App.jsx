@@ -9,6 +9,7 @@ import {
   startSession,
 } from "./api/sessionsApi";
 import HistorySection from "./components/HistorySection";
+import { AlertIcon, BrandMark, RefreshIcon } from "./components/Icons";
 import OpenSessions from "./components/OpenSessions";
 import ScheduleForm from "./components/ScheduleForm";
 
@@ -71,12 +72,12 @@ export default function App() {
     [sessions]
   );
 
-  const hasActiveSession = useMemo(
-    () => openSessions.some((item) => item.status === "active"),
+  const activeSession = useMemo(
+    () => openSessions.find((item) => item.status === "active"),
     [openSessions]
   );
+  const hasActiveSession = Boolean(activeSession);
 
-  // Live 1-second timer tick while any session is active.
   useEffect(() => {
     if (!hasActiveSession) {
       return undefined;
@@ -88,7 +89,6 @@ export default function App() {
     return () => window.clearInterval(intervalId);
   }, [hasActiveSession]);
 
-  // Recheck the server when the browser tab regains focus or visibility.
   useEffect(() => {
     const handleFocus = () => {
       loadSessions({ silent: true });
@@ -106,7 +106,6 @@ export default function App() {
     };
   }, [loadSessions]);
 
-  // Schedule a recheck right when the earliest paused session reaches abandon_at.
   useEffect(() => {
     const abandonTimes = openSessions
       .filter((item) => item.status === "paused" && item.abandon_at)
@@ -185,77 +184,119 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <div>
-          <h1>Deep Work Session Tracker</h1>
-          <p className="subtitle">
-            Plan focused blocks, track interruptions, and review completion ratios.
-          </p>
-        </div>
-        <button
-          type="button"
-          className="btn btn-ghost"
-          onClick={() => loadSessions()}
-          disabled={loading}
-        >
-          {loading ? "Refreshing..." : "Refresh"}
-        </button>
-      </header>
+    <div className="workspace-root">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand-lockup">
+            <BrandMark size={18} />
+            <div className="brand-copy">
+              <h1>Deep Work Session Tracker</h1>
+            </div>
+          </div>
 
-      {banner && (
-        <div
-          className={`banner ${banner.type === "error" ? "banner-error" : "banner-info"}`}
-          role="status"
-        >
-          <span>{banner.text}</span>
-          {serviceUnavailable && (
+          <div className="topbar-controls">
+            <span
+              className={`live-pill ${
+                serviceUnavailable
+                  ? "live-pill-offline"
+                  : activeSession
+                    ? "live-pill-active"
+                    : "live-pill-idle"
+              }`}
+            >
+              <span className="live-dot" aria-hidden="true" />
+              <span>
+                {serviceUnavailable
+                  ? "API Offline"
+                  : activeSession
+                    ? "1 Active Session"
+                    : `${openSessions.length} Open`}
+              </span>
+            </span>
+
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
+              className="btn btn-ghost btn-sm"
               onClick={() => loadSessions()}
+              disabled={loading}
             >
-              Retry Connection
+              <RefreshIcon spinning={loading} />
+              <span>{loading ? "Refreshing..." : "Refresh"}</span>
             </button>
-          )}
+          </div>
         </div>
-      )}
+      </header>
 
-      <main className="main-stack">
-        <ScheduleForm onCreate={handleCreate} disabled={loading} />
+      <div className="workspace-container">
+        {banner && (
+          <div
+            className={`banner ${banner.type === "error" ? "banner-error" : "banner-info"}`}
+            role="status"
+          >
+            <div className="banner-message">
+              {banner.type === "error" && <AlertIcon />}
+              <span>{banner.text}</span>
+            </div>
+            {serviceUnavailable && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => loadSessions()}
+              >
+                Retry Connection
+              </button>
+            )}
+          </div>
+        )}
 
         {loading && sessions.length === 0 ? (
-          <section className="card">
-            <p className="empty-state">Loading sessions from API...</p>
-          </section>
+          <main className="loading-grid" aria-busy="true">
+            <div className="panel skeleton-panel">
+              <div className="skeleton-line skeleton-lg" />
+              <div className="skeleton-line skeleton-md" />
+              <div className="skeleton-line skeleton-sm" />
+            </div>
+            <div className="panel skeleton-panel">
+              <div className="skeleton-line skeleton-md" />
+              <div className="skeleton-line skeleton-sm" />
+            </div>
+          </main>
         ) : (
-          <>
-            <OpenSessions
-              sessions={openSessions}
-              nowMs={nowMs}
-              pendingIds={pendingIds}
-              onStart={(id) =>
-                runSessionMutation(id, () => startSession(id), "Started")
-              }
-              onPause={(id, reason) =>
-                runSessionMutation(
-                  id,
-                  () => pauseSession(id, reason),
-                  "Paused"
-                )
-              }
-              onResume={(id) =>
-                runSessionMutation(id, () => resumeSession(id), "Resumed")
-              }
-              onComplete={(id) =>
-                runSessionMutation(id, () => completeSession(id), "Completed")
-              }
-            />
+          <main className="workbench-layout">
+            <div className="workbench-primary">
+              <OpenSessions
+                sessions={openSessions}
+                nowMs={nowMs}
+                pendingIds={pendingIds}
+                onStart={(id) =>
+                  runSessionMutation(id, () => startSession(id), "Started")
+                }
+                onPause={(id, reason) =>
+                  runSessionMutation(
+                    id,
+                    () => pauseSession(id, reason),
+                    "Paused"
+                  )
+                }
+                onResume={(id) =>
+                  runSessionMutation(id, () => resumeSession(id), "Resumed")
+                }
+                onComplete={(id) =>
+                  runSessionMutation(id, () => completeSession(id), "Completed")
+                }
+              />
+            </div>
 
-            <HistorySection sessions={historySessions} summary={summary} />
-          </>
+            <aside className="workbench-rail">
+              <ScheduleForm onCreate={handleCreate} disabled={loading} />
+            </aside>
+
+            <div className="workbench-telemetry">
+              <HistorySection sessions={historySessions} summary={summary} />
+            </div>
+          </main>
         )}
-      </main>
+      </div>
     </div>
   );
 }
