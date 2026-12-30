@@ -1,97 +1,97 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T19:22:00Z",
+  "generatedAt": "2026-12-30T20:20:00Z",
   "title": "Design System: WorkZen — Deep Work Session Tracker",
   "extensions": {
     "colorMeta": {
-      "canvas-teal": {
+      "canvas-porcelain": {
         "role": "neutral",
-        "displayName": "Midnight Oceanic Ground",
-        "canonical": "#091A23",
+        "displayName": "Porcelain Parchment (60%)",
+        "canonical": "#FBF8F3",
         "tonalRamp": [
-          "#040C10",
-          "#07151D",
-          "#091A23",
-          "#0D212C",
-          "#122B38",
-          "#1D4152",
-          "#476979",
-          "#B6C7CF"
+          "#221D18",
+          "#483F36",
+          "#65594D",
+          "#B5A792",
+          "#D8CEBE",
+          "#EFE8DC",
+          "#F3ECE0",
+          "#FBF8F3"
         ]
       },
-      "surface-teal": {
+      "surface-paper": {
         "role": "neutral",
-        "displayName": "Workbench Surface Teal",
-        "canonical": "#0D212C",
+        "displayName": "Crisp Paper Surface (30%)",
+        "canonical": "#FFFFFF",
         "tonalRamp": [
-          "#06131A",
-          "#091A23",
-          "#0D212C",
-          "#122B38",
-          "#1D4152",
-          "#2D4754",
-          "#6F8D9B",
-          "#D7EEF9"
+          "#221D18",
+          "#65594D",
+          "#B5A792",
+          "#D8CEBE",
+          "#EFE8DC",
+          "#F3ECE0",
+          "#F9F5EE",
+          "#FFFFFF"
         ]
       },
-      "crimson": {
+      "copper": {
         "role": "primary",
-        "displayName": "Redis Signal Crimson",
-        "canonical": "#FF4438",
+        "displayName": "Burnt Copper (10%)",
+        "canonical": "#B45309",
         "tonalRamp": [
-          "#281418",
-          "#351D22",
-          "#4A252D",
-          "#8F2720",
-          "#CC362C",
-          "#FF4438",
-          "#FF7A70",
-          "#FFD6D3"
+          "#451A03",
+          "#78350F",
+          "#92400E",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FCD34D",
+          "#FEF3C7"
         ]
       },
-      "volt": {
+      "forest-teal": {
         "role": "secondary",
-        "displayName": "Active Volt Lime",
-        "canonical": "#DCFF1E",
+        "displayName": "Deep Forest Teal Live Telemetry",
+        "canonical": "#0F766E",
         "tonalRamp": [
-          "#1B2710",
-          "#2E4514",
-          "#4E7818",
-          "#7FB81C",
-          "#B0E31E",
-          "#DCFF1E",
-          "#EAFF6E",
-          "#F7FFCC"
+          "#042F2E",
+          "#134E4A",
+          "#115E59",
+          "#0F766E",
+          "#0D9488",
+          "#14B8A6",
+          "#5EEAD4",
+          "#E6F4F1"
         ]
       },
-      "cyan": {
+      "sky-blue": {
         "role": "tertiary",
-        "displayName": "Telemetry Cyan",
-        "canonical": "#38BDF8",
+        "displayName": "On-Time Sky Blue",
+        "canonical": "#0369A1",
         "tonalRamp": [
-          "#091822",
-          "#0F2838",
-          "#14425E",
-          "#196794",
-          "#2192CE",
+          "#082F49",
+          "#0C4A6E",
+          "#075985",
+          "#0369A1",
+          "#0284C7",
           "#38BDF8",
-          "#7DD3FC",
+          "#BAE6FD",
           "#E0F2FE"
         ]
       },
-      "amber": {
+      "ochre-gold": {
         "role": "tertiary",
-        "displayName": "Grace Amber",
-        "canonical": "#FBBF24",
+        "displayName": "Grace Ochre Gold",
+        "canonical": "#CA8A04",
         "tonalRamp": [
-          "#231E0D",
-          "#3B2F10",
-          "#614914",
-          "#926C18",
-          "#C8951D",
-          "#FBBF24",
-          "#FCD34D",
-          "#FEF3C7"
+          "#422006",
+          "#713F12",
+          "#854D0E",
+          "#A16207",
+          "#CA8A04",
+          "#EAB308",
+          "#FEF08A",
+          "#FEF9C3"
         ]
       }
     },
@@ -122,14 +122,14 @@
       },
       "mono-data": {
         "displayName": "Measurement Readout",
-        "purpose": "Elapsed seconds, durations, pause counts, and UTC/local timestamps."
+        "purpose": "Elapsed seconds, durations, pause counts, and timestamps."
       }
     },
     "shadows": [
       {
         "name": "none",
         "value": "none",
-        "purpose": "Flat tonal layering separated exclusively by 1px #163341 and #2D4754 structural borders."
+        "purpose": "Flat light-mode layering using #FFFFFF paper panels and #EFE8DC wells separated by 1px #D8CEBE borders over the fixed TerrainBackground canvas."
       }
     ],
     "motion": [
@@ -164,111 +164,101 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Redis-style dark crimson button with 1px #FF4438 perimeter border for primary lifecycle commits.",
+      "description": "Solid Burnt Copper CTA with crisp white ink for primary commits.",
       "html": "<button class=\"ds-btn-primary\">Schedule Session</button>",
-      "css": ".ds-btn-primary { background: #351D22; color: #FFFFFF; border: 1px solid #FF4438; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; } .ds-btn-primary:hover { background: #4A252D; } .ds-btn-primary:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+      "css": ".ds-btn-primary { background: #B45309; color: #FFFFFF; border: 1px solid #B45309; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; } .ds-btn-primary:hover { background: #92400E; } .ds-btn-primary:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Muted deep-teal button for pause and secondary actions.",
+      "description": "Warm Sandstone button with Espresso Ink type for pause and secondary actions.",
       "html": "<button class=\"ds-btn-secondary\">Pause</button>",
-      "css": ".ds-btn-secondary { background: #163341; color: #F5F9FA; border: 1px solid #2D4754; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-btn-secondary:hover { background: #1D4152; border-color: #3E6072; } .ds-btn-secondary:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { background: #EFE8DC; color: #221D18; border: 1px solid #B5A792; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-btn-secondary:hover { background: #E5DCCD; border-color: #9E8F78; }"
     },
     {
       "name": "Complete Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Emerald-bordered action button for manually finishing an active focus session.",
+      "description": "Soft botanical emerald action button for manually completing an active session.",
       "html": "<button class=\"ds-btn-success\">Complete</button>",
-      "css": ".ds-btn-success { background: #103227; color: #D7FFF0; border: 1px solid #2EE59D; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; } .ds-btn-success:hover { background: #164436; } .ds-btn-success:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; }"
+      "css": ".ds-btn-success { background: #E3F5EB; color: #14532D; border: 1px solid #15803D; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; }"
     },
     {
       "name": "Session Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Recessed #06131A text/duration input with crisp border focus.",
+      "description": "Warm Sandstone #EFE8DC input well with #221D18 ink and Burnt Copper focus outline.",
       "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"e.g., Implement API endpoints\" />",
-      "css": ".ds-input { width: 100%; background: #06131A; color: #F5F9FA; border: 1px solid #2D4754; border-radius: 5px; padding: 9px 11px; font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; } .ds-input::placeholder { color: #829CA8; } .ds-input:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; }"
-    },
-    {
-      "name": "Status Badge",
-      "kind": "chip",
-      "refersTo": "button-secondary",
-      "description": "Monospace uppercase lifecycle badge (shown in active volt state).",
-      "html": "<span class=\"ds-badge-active\">ACTIVE</span>",
-      "css": ".ds-badge-active { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(220, 255, 30, 0.55); background: #1B2710; color: #DCFF1E; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; }"
+      "css": ".ds-input { width: 100%; background: #EFE8DC; color: #221D18; border: 1px solid #B5A792; border-radius: 5px; padding: 9px 11px; font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; } .ds-input::placeholder { color: #65594D; } .ds-input:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }"
     },
     {
       "name": "Horizon Grace Rail",
       "kind": "custom",
       "refersTo": "panel",
-      "description": "Inset telemetry bar comparing elapsed duration against planned end and the +10% overdue threshold.",
+      "description": "Light sandstone telemetry track comparing elapsed duration against the +10% overdue threshold.",
       "html": "<div class=\"ds-horizon\"><div class=\"ds-horizon-fill\" style=\"width:62%\"></div><div class=\"ds-horizon-marker\" style=\"left:90.91%\"></div></div>",
-      "css": ".ds-horizon { position: relative; height: 8px; border-radius: 999px; background: #132C39; overflow: hidden; } .ds-horizon-fill { height: 100%; border-radius: 999px; background: #DCFF1E; } .ds-horizon-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #F5F9FA; opacity: 0.65; }"
+      "css": ".ds-horizon { position: relative; height: 8px; border-radius: 999px; background: #D8CEBE; overflow: hidden; } .ds-horizon-fill { height: 100%; border-radius: 999px; background: #0F766E; } .ds-horizon-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #221D18; opacity: 0.65; }"
     },
     {
       "name": "Rules Ledger Column",
       "kind": "card",
       "refersTo": "panel",
-      "description": "Hairline-separated server rule cell pairing heading-first typography with inline Volt Lime limit tag and trace block.",
+      "description": "Paper surface rule cell pairing heading-first typography with Deep Forest Teal limit tag and formula box.",
       "html": "<div class=\"ds-rule-col\"><div class=\"ds-rule-head\"><h3 class=\"ds-rule-title\">Bounded interruption tracking</h3><span class=\"ds-rule-token\">MAX 3 PAUSES</span></div><code class=\"ds-rule-trace\">active -&gt; pause #4 -&gt; interrupted</code></div>",
-      "css": ".ds-rule-col { background: #0D212C; border: 1px solid #163341; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-family: 'Space Grotesk', sans-serif; } .ds-rule-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; } .ds-rule-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: #F5F9FA; } .ds-rule-token { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: #DCFF1E; } .ds-rule-trace { padding: 8px 10px; border-radius: 4px; border: 1px solid #163341; background: #06131A; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #38BDF8; }"
+      "css": ".ds-rule-col { background: #FFFFFF; border: 1px solid #D8CEBE; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-family: 'Space Grotesk', sans-serif; } .ds-rule-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; } .ds-rule-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: #221D18; } .ds-rule-token { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: #0F766E; } .ds-rule-trace { padding: 8px 10px; border-radius: 4px; border: 1px solid #D8CEBE; background: #F9F5EE; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #B45309; }"
     },
     {
       "name": "SDK Code Console",
       "kind": "custom",
       "refersTo": "panel",
-      "description": "Tabbed Python SDK and HTTP Contract preview console with recessed #06131A code body.",
+      "description": "Warm porcelain #FDFBF7 tabbed Python SDK and HTTP Contract preview console.",
       "html": "<div class=\"ds-console\"><div class=\"ds-console-bar\"><button class=\"ds-console-tab ds-console-tab-active\">Python SDK</button><button class=\"ds-console-tab\">HTTP Contract</button></div><pre class=\"ds-console-pre\"><code>api.create_session(...)</code></pre></div>",
-      "css": ".ds-console { border: 1px solid #163341; border-radius: 8px; background: #06131A; overflow: hidden; } .ds-console-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #163341; background: #0D212C; } .ds-console-tab { padding: 5px 11px; border-radius: 4px; border: 1px solid #163341; background: #06131A; color: #B6C7CF; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; } .ds-console-tab-active { background: #351D22; border-color: #FF4438; color: #FFFFFF; } .ds-console-pre { margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #DCE9EF; }"
+      "css": ".ds-console { border: 1px solid #D8CEBE; border-radius: 8px; background: #FDFBF7; overflow: hidden; } .ds-console-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #D8CEBE; background: #FFFFFF; } .ds-console-tab { padding: 5px 11px; border-radius: 4px; border: 1px solid #D8CEBE; background: #EFE8DC; color: #483F36; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; } .ds-console-tab-active { background: #B45309; border-color: #B45309; color: #FFFFFF; } .ds-console-pre { margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #221D18; }"
     },
     {
       "name": "Site Footer",
       "kind": "nav",
       "refersTo": "panel",
-      "description": "Global #07151D 4-column footer linking Overview, Tracker, lifecycle anchors, OpenAPI docs, and engine guardrails.",
+      "description": "Warm Sandstone #F3ECE0 4-column global footer linking Overview, Tracker, lifecycle anchors, OpenAPI docs, and engine guardrails.",
       "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-grid\"><div>WorkZen</div><div>Product</div><div>Developer API</div><div>Guardrails</div></div></footer>",
-      "css": ".ds-footer { border-top: 1px solid #163341; background: #07151D; padding: 32px 24px 20px; color: #B6C7CF; font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; } .ds-footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }"
+      "css": ".ds-footer { border-top: 1px solid #D8CEBE; background: #F3ECE0; padding: 32px 24px 20px; color: #483F36; font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; } .ds-footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Redis Telemetry Workbench",
-    "overview": "WorkZen treats deep work tracking as an engineering instrumentation surface rather than a generic light-mode SaaS dashboard. Grounded in deep oceanic midnight teal (#091A23), every functional region sits on flat #0D212C surfaces divided by crisp 1px teal hairlines (#163341) without drop shadows, decorative gradients, or nested card boxes.\n\nInteraction clarity comes from restrained contrast: primary actions use Redis's dark crimson fill (#351D22) framed by a razor-sharp #FF4438 border, active timers and completion rates pulse in Volt Lime (#DCFF1E), and all live counters, timestamps, and durations lock to tabular JetBrains Mono digits so numbers never jitter while ticking.",
+    "northStar": "The Topographic Paper Fieldbook",
+    "overview": "WorkZen frames deep-work session control on a warm daylight Porcelain & Burnt Copper (60% / 30% / 10%) editorial instrument aesthetic layered over a fixed Topographic Contour Map (TerrainBackground, adapted from opsGaurd). The root canvas uses warm uncoated porcelain (#FBF8F3) etched with low-opacity espresso ink contours and subtle Burnt Copper elevation lines, keeping all functional panels as crisp pure-paper sheets (#FFFFFF) framed by 1px sandstone dividers (#D8CEBE) without drop shadows or glass blur.\n\nInteraction hierarchy relies on clear light-mode contrast: primary commits use solid Burnt Copper (#B45309) with crisp #FFFFFF ink, live active focus clocks and rule telemetry pulse in Deep Forest Teal (#0F766E), and every numeric counter locks to tabular JetBrains Mono digits.",
     "keyCharacteristics": [
-      "Deep oceanic teal ground (#091A23) with zero drop shadows and explicit 1px structural borders (#163341 and #2D4754).",
-      "Asymmetric two-column Operate layout (1.4fr / 0.9fr on desktop) keeping the active/paused Focus Bench alongside the Schedule Composer and above the full-width Telemetry Summary and History Ledger.",
+      "60% / 30% / 10% light proportioning: #FBF8F3 Porcelain ground (60%), #EFE8DC / #FFFFFF Sandstone & Paper structure (30%), #B45309 Burnt Copper actions (10%).",
+      "Fixed subtle topographic SVG contour map (TerrainBackground) anchored behind the z-index: 1 navigation header, workspace shell, and site footer.",
       "Self-hosted variable Space Grotesk for UI hierarchy paired with tabular JetBrains Mono for clocks, durations, counts, and timestamps.",
-      "Signature Horizon Grace Rail displaying elapsed time relative to planned duration and the exact +10% completion deadline."
+      "Clean semantic separation across all four session outcomes (#0369A1 On Time blue, #CA8A04 Late ochre gold, #B91C1C Interrupted crimson red, #6B7280 Abandoned slate)."
     ],
     "rules": [
       {
-        "name": "The Flat Border Rule",
-        "body": "Separate surfaces with 1px borders (#163341 or #2D4754) and tonal value shifts (#06131A vs. #0D212C vs. #091A23), never drop shadows or one-sided border stripes.",
-        "section": "colors"
+        "name": "The Topographic Paper Rule",
+        "body": "Keep panels flat #FFFFFF (1px solid #D8CEBE, 0 box-shadow, no backdrop-filter blur) floating cleanly above the fixed TerrainBackground contours (opacity: 0.46).",
+        "section": "elevation"
       },
       {
-        "name": "The Restrained Crimson Rule",
-        "body": "Reserve #FF4438 borders and #351D22 fills for primary commit actions (Schedule Session, Start, Resume, Confirm Pause, active filter/preset chip) and critical interrupted/error alerts.",
+        "name": "The Clear Outcome Hue Rule",
+        "body": "Keep primary Burnt Copper (#B45309) visually separate from Ochre Gold (#CA8A04 Late), Sky Blue (#0369A1 On Time), and Red (#B91C1C Interrupted) so actions never look like warnings or failures.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Do use Space Grotesk for all UI copy and restrict JetBrains Mono (tabular-nums) to live timers, counts, durations, and timestamps.",
-      "Do keep panels flat (#0D212C, 1px solid #163341, 0 box-shadow) and separate internal sections with hairline dividers instead of nested cards.",
-      "Do keep the top bar BrandMark icon flush-aligned (viewBox=\"3.9 2.5 24.2 26.5\") with the primary hero/content edge on desktop (24px container padding) and prevent .brand-name line wrapping on narrow viewports.",
-      "Do use full 1px perimeter borders on banners, notices, and badges rather than single-sided accent stripes."
+      "Do keep 60% / 30% / 10% light discipline (#FBF8F3 canvas, #EFE8DC / #FFFFFF structure, #B45309 Burnt Copper primary actions) with tabular JetBrains Mono digits for telemetry.",
+      "Do keep .brand-lockup SVG viewBox=\"3.9 2.5 24.2 26.5\" flush-aligned with left content edges (0 alignment warnings across / and /app).",
+      "Do keep panels #FFFFFF with full 1px #D8CEBE borders over the TerrainBackground contour lines so text contrast stays >= 4.5:1."
     ],
     "donts": [
-      "Don't add decorative CSS grid-line gradients, drop shadows, gradient text, or glass blur backdrops onto the #091A23 canvas.",
-      "Don't use generic light-mode gray/white card stacks, emoji icons, or kickers/eyebrows above section titles.",
-      "Don't add !important utility overrides or allow unaligned orphan cells in responsive summary grids."
+      "Don't re-introduce dark-mode fills, backdrop-filter blur, drop shadows, gradient text, or eyebrows above section headings.",
+      "Don't reuse Burnt Copper #B45309 directly for Completed Late (#CA8A04 Ochre Gold) or Interrupted (#B91C1C / #DC2626)."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "2e8759f9928e478bd69a583900d6719a4ff3da614182c6b3cc75e4d9ec430b29"
+    "digest": "74d9d5d376a318101633b22d24883a39bffbffeecfd63092e70b41b3ab5fdcc1"
   }
 }
