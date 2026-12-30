@@ -23,6 +23,13 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Installing Deep Work Python SDK...
+python -m pip install "./deepwork_sdk"
+if errorlevel 1 (
+    echo Failed to install Deep Work Python SDK.
+    exit /b 1
+)
+
 alembic upgrade head
 if errorlevel 1 (
     echo Failed to apply Alembic database migrations.
