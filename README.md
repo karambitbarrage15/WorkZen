@@ -24,7 +24,7 @@ A full-stack system to schedule, start, pause, resume, and complete focused deep
 ├── frontend/                # React + Vite + Axios client running on port 3000
 ├── deepwork_sdk/            # Python SDK generated via OpenAPI Generator CLI
 ├── openapitools.json        # Pinned OpenAPI Generator CLI version (7.29.0)
-├── setupdev.bat             # Windows setup script (venv, pip, Alembic, npm install)
+├── setupdev.bat             # Windows setup script (venv, deps, SDK install, Alembic, npm install)
 └── runapplication.bat       # Windows launcher starting API and UI in separate windows
 ```
 
@@ -32,24 +32,29 @@ A full-stack system to schedule, start, pause, resume, and complete focused deep
 
 - **Python** 3.12+ (`python` on `PATH`)
 - **Node.js & npm** (tested with Node `v22.23.4`, npm `10.9.9`)
-- **Java Runtime** 17+ (only needed to regenerate `deepwork_sdk`; tested with OpenJDK `17.0.21.1`)
+- **Java Runtime** 17+ (only required when regenerating `deepwork_sdk`; tested with OpenJDK `17.0.21.1`)
 - **OpenAPI Generator CLI** (`@openapitools/openapi-generator-cli@2.45.0` / generator `7.29.0`) if regenerating the SDK
 
 ## Setup & Running Locally
 
 ### 1. Automated Setup
 
-Run from Command Prompt or PowerShell in the repository root:
+Run from the repository root (in **Windows Command Prompt** or **PowerShell**):
 
 ```bat
-setupdev.bat
+.\setupdev.bat
 ```
 
-`setupdev.bat` creates `env\` if missing, installs `requirements.txt`, runs `alembic upgrade head` against `deepwork.db`, and runs `npm install` inside `frontend\`. Running it again preserves existing database rows.
+`.\setupdev.bat` performs the full local setup idempotently:
+1. Creates `env\` if absent.
+2. Installs `requirements.txt` into `env\`.
+3. Installs the generated local Python SDK (`python -m pip install "./deepwork_sdk"`).
+4. Runs `alembic upgrade head` against `deepwork.db` (preserving existing rows).
+5. Runs `npm install` inside `frontend\`.
 
 ### 2. Optional: Reset & Load Sample Seed Data
 
-`deepwork.db` in the repository is already migrated and seeded with `seed_data.sql`. To recreate a fresh seeded database from scratch:
+`deepwork.db` in the repository is pre-migrated and populated with `seed_data.sql`. To reset and re-seed from scratch (**Windows Command Prompt**):
 
 ```bat
 del deepwork.db
@@ -60,13 +65,20 @@ python -c "import sqlite3, pathlib; c = sqlite3.connect('deepwork.db'); c.execut
 
 > `seed_data.sql` is transactional and targets a freshly migrated, empty database. Application startup never auto-seeds.
 
+Expected sample totals before creating new sessions:
+- **Default history (`GET /sessions/history`)**: `4` closed sessions — one per terminal status (`completed`, `overdue`, `interrupted`, `abandoned`).
+- **History with open sessions (`GET /sessions/history?include_open=true`)**: `5` sessions total, including `1` `scheduled` session (`Frontend integration polish`).
+- **Summary metrics (same in both responses)**: `7` total pauses and `50%` completion rate (`2` of `4` closed sessions — `1` completed on time + `1` completed late), with four equal outcome bars in the React chart.
+
 ### 3. Launch Backend and Frontend
 
+From the repository root:
+
 ```bat
-runapplication.bat
+.\runapplication.bat
 ```
 
-This opens two separate console windows (**Deep Work API** and **Deep Work UI**) showing live logs for each process:
+This opens two separate console windows (**Deep Work API** and **Deep Work UI**) showing live logs for each service:
 
 - **Frontend UI**: http://localhost:3000
 - **Backend API**: http://localhost:8000
@@ -83,32 +95,48 @@ Press `Ctrl+C` inside both the **Deep Work API** and **Deep Work UI** console wi
   - `scheduled` -> `active` via `PATCH /sessions/{id}/start`
   - `active` -> `paused` via `PATCH /sessions/{id}/pause` with a nonblank `reason` (pauses 1, 2, and 3)
   - `active` -> `interrupted` immediately on the **4th** pause (records reason and sets `end_time`)
-  - `paused` -> `active` via `PATCH /sessions/{id}/resume` if before abandonment
+  - `paused` -> `active` via `PATCH /sessions/{id}/resume` before abandonment
   - `active` -> `completed` or `overdue` via `PATCH /sessions/{id}/complete`
   - Terminal states (`completed`, `overdue`, `interrupted`, `abandoned`) reject all transitions with HTTP `409`.
-- **10% Completion Deadline**: For `m` planned minutes, the deadline is `start_time + 66 * m` seconds (exact timestamp comparison). Completing at or before the deadline produces `completed`; completing later produces `overdue`. Active sessions remain `active` until manually completed.
+- **10% Completion Deadline**: For `m` planned minutes, the deadline is `start_time + 66 * m` seconds (exact timestamp comparison; inclusive at `55:00` for a `50`-minute session, `overdue` afterward). Active sessions remain `active` until manually completed.
 - **Elapsed Duration**: Counts wall-clock seconds from `start_time` to `end_time` (or current server UTC time while open), including pauses, because the schema logs pause times without resume timestamps.
 - **Abandonment Timeout**: A paused session remains resumable for `1 * scheduled_duration` minutes after its latest pause (`abandon_at`). At or after `abandon_at`, any action persists `abandoned` with `end_time = abandon_at` and returns HTTP `409`. Expired pauses are also reconciled on server startup and evaluated consistently during `GET /sessions/history`.
-- **Completion Ratio**: Computed across terminal sessions only as `(completed + overdue) / total` (or `0.0` when `total == 0`), while `overdue` is displayed separately for visibility.
+- **Completion Rate**: Computed across closed (terminal) sessions only as `(completed + overdue) / total` (or `0.0` when `total == 0`), counting both on-time and late finishes while displaying `Completed On Time` and `Completed Late` separately.
 
-## Python SDK Installation & Regeneration
+## Python SDK Usage & Regeneration
 
-### Install & Smoke Test
+### Using the Installed SDK
 
-With `env` activated and the backend running on `http://localhost:8000`:
+`.\setupdev.bat` installs `./deepwork_sdk` into `env\` automatically. To install or reinstall manually in **Windows Command Prompt**:
 
 ```bat
-python -m pip install ./deepwork_sdk
+env\Scripts\python.exe -m pip install ./deepwork_sdk
 ```
 
-Run from outside the source tree:
+With the backend running on `http://localhost:8000`, verify the default zero-argument client from outside the repository root (**Windows Command Prompt**):
+
+```bat
+call env\Scripts\activate.bat
+cd /d "%TEMP%"
+python
+```
 
 ```python
-from deepwork_sdk import ApiClient, Configuration, PauseRequest, SessionCreate
+from deepwork_sdk import ApiClient
 from deepwork_sdk.api.sessions_api import SessionsApi
 
-config = Configuration(host="http://localhost:8000")
-with ApiClient(config) as client:
+with ApiClient() as client:
+    api = SessionsApi(client)
+    print(api.get_session_history().summary.completion_ratio)
+```
+
+Full lifecycle smoke test:
+
+```python
+from deepwork_sdk import ApiClient, PauseRequest, SessionCreate
+from deepwork_sdk.api.sessions_api import SessionsApi
+
+with ApiClient() as client:
     api = SessionsApi(client)
     created = api.create_session(SessionCreate(title="SDK check", goal="Verify SDK", duration=50))
     api.start_session(created.id)
@@ -116,41 +144,45 @@ with ApiClient(config) as client:
     api.resume_session(created.id)
     api.complete_session(created.id)
     history = api.get_session_history()
-    print(history.summary.completion_ratio)
+    print(created.id, history.summary.completion_ratio)
 ```
 
-> `ApiClient()` without arguments also targets `http://localhost:8000` via the OpenAPI `servers` configuration.
+### Regenerating the SDK (Only If the API Contract Changes)
 
-### Regenerate SDK
-
-Tested with `@openapitools/openapi-generator-cli@2.45.0` and OpenAPI Generator `7.29.0` (OpenJDK `17.0.21.1`):
+Tested with `@openapitools/openapi-generator-cli@2.45.0` and OpenAPI Generator `7.29.0` (OpenJDK `17.0.21.1`). With the backend running:
 
 ```bat
 npm install -g @openapitools/openapi-generator-cli
 openapi-generator-cli validate -i http://localhost:8000/openapi.json
 openapi-generator-cli generate -i http://localhost:8000/openapi.json -g python -o deepwork_sdk --additional-properties=packageName=deepwork_sdk
-python -m pip install ./deepwork_sdk
+env\Scripts\python.exe -m pip install ./deepwork_sdk
 ```
 
-## Verification Commands & Observed Results
+## Verification Commands & Checklist
 
-- **Backend unit, concurrency, atomicity & acceptance tests**:
-  ```bat
-  env\Scripts\python.exe -m pytest tests -q
-  ```
-  Observed: `35 passed` (covers domain rules, Alembic/SQLite persistence, concurrency serialization via `BEGIN IMMEDIATE`, rollback atomicity, startup pause reconciliation, deadline/abandonment boundaries, CORS, and seeded history aggregates).
+Run from the repository root (**Windows Command Prompt**):
 
-- **Full workspace pytest run (including generated SDK tests)**:
-  ```bat
-  env\Scripts\python.exe -m pytest -q
-  ```
-  Observed: `52 passed` (`35` tests in `tests/` plus `17` generated unit tests in `deepwork_sdk/test/`).
+```bat
+.\setupdev.bat
+env\Scripts\python.exe -m pip check
+env\Scripts\python.exe -m pytest -q
+npm --prefix frontend run build
+.\runapplication.bat
+```
 
-- **Frontend production build**:
-  ```bat
-  cd frontend && npm run build
-  ```
-  Observed: `vite build` succeeded (`95 modules transformed`, exit code `0`).
+### Automated Checks Verified
 
-- **SDK generation & out-of-tree smoke test**:
-  Observed: `openapi-generator-cli validate` passed (`No validation issues detected`); `deepwork_sdk` installed cleanly; out-of-tree test executed all 5 mutations + `get_session_history` (`completion_ratio: 1.0`) and verified HTTP `409 ConflictException` on a second completion.
+- [x] `.\setupdev.bat` — installs backend deps, `./deepwork_sdk`, applies `alembic upgrade head`, and installs frontend packages cleanly.
+- [x] `env\Scripts\python.exe -m pip check` — `No broken requirements found.`
+- [x] `env\Scripts\python.exe -m pytest -q` — `52 passed` (`35` tests in `tests/` + `17` generated tests in `deepwork_sdk/test/`).
+- [x] `npm --prefix frontend run build` — `vite build` succeeded (`95 modules transformed`).
+
+### Interactive Browser Checklist (Chrome)
+
+- [ ] Open `http://localhost:3000`, `http://localhost:8000/docs`, and `http://localhost:8000/openapi.json`; confirm all 6 operations appear and initial sample stats match (`4` closed sessions, `1` scheduled session, `7` pauses, `50%` completion rate, and 4 equal outcome bars).
+- [ ] Schedule, start, pause with a reason, resume, and complete a session; verify elapsed duration, `1` pause, and updated outcome chart.
+- [ ] Reload the page while `active` and while `paused`; confirm live countdown and abandonment timeout persist.
+- [ ] Submit blank title, whitespace-only reason, and invalid duration; confirm inline errors appear without creating or mutating records.
+- [ ] Pause and resume 3 times, then submit a 4th pause; confirm immediate move to History as `interrupted` with `4` pauses.
+- [ ] Pause a 1-minute session for a full minute (`abandoned` cannot resume) and complete a 1-minute session after 66 seconds (`overdue` after manual completion).
+- [ ] Open an active session in two tabs, pause in one, return to the other to verify focus refresh and HTTP `409` recovery, and check Chrome DevTools for unexpected errors.
