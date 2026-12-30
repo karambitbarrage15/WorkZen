@@ -1,7 +1,13 @@
 import axios from "axios";
 
+const isLocalhost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1");
+
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+  import.meta.env.VITE_API_BASE_URL ??
+  (isLocalhost ? "http://localhost:8000" : "");
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -17,13 +23,16 @@ const apiClient = axios.create({
  */
 export function normalizeApiError(error) {
   if (!error.response) {
+    const targetOrigin =
+      API_BASE_URL ||
+      (typeof window !== "undefined" ? window.location.origin : "the API");
     return {
       kind: "network",
       statusCode: null,
       code: "service_unavailable",
       message:
         "Unable to reach the Deep Work API server. Verify the backend is running on " +
-        API_BASE_URL +
+        targetOrigin +
         ".",
       fieldErrors: {},
       shouldReload: true,

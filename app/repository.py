@@ -38,10 +38,18 @@ def _normalize_latest_pause(value: datetime | str | None) -> datetime | None:
     return ensure_utc(value)
 
 
+def _is_sqlite_session(db: Session) -> bool:
+    bind = db.get_bind()
+    return bind.dialect.name == "sqlite"
+
+
 def begin_immediate(db: Session) -> None:
-    """Acquire an immediate SQLite write lock before reading mutable state."""
-    if not db.in_transaction():
-        db.connection(execution_options={"sqlite_begin_mode": "BEGIN IMMEDIATE"})
+    """Acquire an immediate SQLite write lock or open a Postgres transaction."""
+    if _is_sqlite_session(db):
+        if not db.in_transaction():
+            db.connection(execution_options={"sqlite_begin_mode": "BEGIN IMMEDIATE"})
+    elif not db.in_transaction():
+        db.begin()
 
 
 def create_session(
@@ -67,6 +75,25 @@ def create_session(
 
 def get_session_with_pauses(db: Session, session_id: int) -> SessionRowView | None:
     """Load one session alongside its pause count and latest pause timestamp."""
+    if not _is_sqlite_session(db):
+        # On PostgreSQL, lock the target row explicitly before reading interruption aggregates.
+        locked_session = db.execute(
+            select(WorkSession).where(WorkSession.id == session_id).with_for_update()
+        ).scalar_one_or_none()
+        if locked_session is None:
+            return None
+        agg_row = db.execute(
+            select(
+                func.count(Interruption.id).label("pause_count"),
+                func.max(Interruption.pause_time).label("latest_pause_time"),
+            ).where(Interruption.session_id == session_id)
+        ).one()
+        return SessionRowView(
+            session=locked_session,
+            pause_count=int(agg_row[0] or 0),
+            latest_pause_time=_normalize_latest_pause(agg_row[1]),
+        )
+
     pause_agg = _pause_aggregate_subquery(session_id)
     stmt = (
         select(

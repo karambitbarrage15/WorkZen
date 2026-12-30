@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -65,6 +66,11 @@ def _error_response(
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application instance."""
+    servers = (
+        [{"url": "/", "description": "Current deployment"}]
+        if os.getenv("VERCEL")
+        else [{"url": "http://localhost:8000", "description": "Local development server"}]
+    )
     application = FastAPI(
         title="Deep Work Session Tracker API",
         version="1.0.0",
@@ -72,7 +78,7 @@ def create_app() -> FastAPI:
             "API for scheduling, running, pausing, resuming, and completing deep work sessions "
             "with interruption tracking and productivity summaries."
         ),
-        servers=[{"url": "http://localhost:8000", "description": "Local development server"}],
+        servers=servers,
         lifespan=lifespan,
     )
 

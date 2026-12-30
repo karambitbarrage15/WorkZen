@@ -35,3 +35,6 @@ Thumbs.db
 .impeccable/review/
 .impeccable/hook.cache.json
 .impeccable/config.local.json
+
+.vercel
+.env*
