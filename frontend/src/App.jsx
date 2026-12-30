@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  API_BASE_URL,
   completeSession,
   createSession,
   getSessionHistory,
@@ -48,27 +49,57 @@ export default function App() {
   const [pendingIds, setPendingIds] = useState({});
   const [nowMs, setNowMs] = useState(() => Date.now());
 
-  const navigateTo = useCallback((nextPath) => {
-    const targetRoute = resolveRouteFromPath(nextPath);
-    if (
-      typeof window !== "undefined" &&
-      window.location.pathname !== nextPath
-    ) {
-      window.history.pushState({}, "", nextPath);
+  const docsUrl = `${API_BASE_URL || ""}/docs`;
+  const openApiUrl = `${API_BASE_URL || ""}/openapi.json`;
+
+  const scrollToSection = useCallback((sectionId) => {
+    if (typeof document === "undefined") {
+      return;
     }
-    setRoute(targetRoute);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   }, []);
+
+  const navigateTo = useCallback(
+    (nextPath, hash = "") => {
+      const targetRoute = resolveRouteFromPath(nextPath);
+      const nextUrl = hash ? `${nextPath}${hash}` : nextPath;
+      if (
+        typeof window !== "undefined" &&
+        window.location.pathname + window.location.hash !== nextUrl
+      ) {
+        window.history.pushState({}, "", nextUrl);
+      }
+      setRoute(targetRoute);
+      if (hash) {
+        scrollToSection(hash.slice(1));
+      } else if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    },
+    [scrollToSection]
+  );
 
   useEffect(() => {
     const handlePopState = () => {
       setRoute(resolveRouteFromPath(window.location.pathname));
+      if (window.location.hash) {
+        scrollToSection(window.location.hash.slice(1));
+      }
     };
     window.addEventListener("popstate", handlePopState);
+    if (
+      resolveRouteFromPath(window.location.pathname) === "landing" &&
+      window.location.hash
+    ) {
+      scrollToSection(window.location.hash.slice(1));
+    }
     return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+  }, [scrollToSection]);
 
   const loadSessions = useCallback(async ({ silent = false } = {}) => {
     if (!silent) {
@@ -226,7 +257,7 @@ export default function App() {
     }
   }
 
-  function handleNavClick(event, targetPath) {
+  function handleNavClick(event, targetPath, hash = "") {
     if (
       event.metaKey ||
       event.ctrlKey ||
@@ -237,7 +268,7 @@ export default function App() {
       return;
     }
     event.preventDefault();
-    navigateTo(targetPath);
+    navigateTo(targetPath, hash);
   }
 
   return (
@@ -262,6 +293,28 @@ export default function App() {
                 aria-current={route === "landing" ? "page" : undefined}
               >
                 Overview
+              </a>
+              <a
+                href="/#rules"
+                className="nav-link"
+                onClick={(e) => handleNavClick(e, "/", "#rules")}
+              >
+                Rules
+              </a>
+              <a
+                href="/#sdk"
+                className="nav-link"
+                onClick={(e) => handleNavClick(e, "/", "#sdk")}
+              >
+                SDK
+              </a>
+              <a
+                href={docsUrl}
+                className="nav-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                API Docs
               </a>
               <a
                 href="/app"
@@ -399,6 +452,127 @@ export default function App() {
           </main>
         )}
       </div>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <a
+                href="/"
+                className="brand-lockup"
+                onClick={(e) => handleNavClick(e, "/")}
+              >
+                <BrandMark size={18} />
+                <span className="brand-name">Deep Work Session Tracker</span>
+              </a>
+              <p className="footer-tagline">
+                Server-enforced deep work session scheduler, interruption log,
+                and completion telemetry backed by FastAPI and OpenAPI.
+              </p>
+              <p className="footer-status mono">
+                {serviceUnavailable
+                  ? "API OFFLINE · START FASTAPI SERVER"
+                  : `LIVE API · ${summary?.total ?? 0} CLOSED · ${openSessions.length} OPEN`}
+              </p>
+            </div>
+
+            <div className="footer-col">
+              <h2 className="footer-heading">Product</h2>
+              <ul className="footer-list">
+                <li>
+                  <a
+                    href="/"
+                    className="footer-link"
+                    onClick={(e) => handleNavClick(e, "/")}
+                  >
+                    Overview
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/app"
+                    className="footer-link"
+                    onClick={(e) => handleNavClick(e, "/app")}
+                  >
+                    Session Tracker
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#rules"
+                    className="footer-link"
+                    onClick={(e) => handleNavClick(e, "/", "#rules")}
+                  >
+                    Lifecycle Rules
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#sdk"
+                    className="footer-link"
+                    onClick={(e) => handleNavClick(e, "/", "#sdk")}
+                  >
+                    Python SDK Guide
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h2 className="footer-heading">Developer API</h2>
+              <ul className="footer-list">
+                <li>
+                  <a
+                    href={docsUrl}
+                    className="footer-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Swagger UI (/docs)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={openApiUrl}
+                    className="footer-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    OpenAPI 3.1 Schema
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/karambitbarrage15/WorkZen"
+                    className="footer-link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub Repository
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h2 className="footer-heading">Engine Guardrails</h2>
+              <ul className="footer-specs mono">
+                <li>Pause cap: 3 max (4th interrupted)</li>
+                <li>Grace limit: +10% (66 * M sec)</li>
+                <li>Pause timeout: 1x planned abandon</li>
+                <li>Endpoints: 6 REST /sessions ops</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span>WorkZen · Deep Work Session Tracker</span>
+            <span className="mono footer-stack">
+              FastAPI · SQLAlchemy · React · deepwork_sdk
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

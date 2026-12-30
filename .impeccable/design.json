@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T19:00:00Z",
+  "generatedAt": "2026-12-30T19:22:00Z",
   "title": "Design System: WorkZen — Deep Work Session Tracker",
   "extensions": {
     "colorMeta": {
@@ -223,6 +223,14 @@
       "description": "Tabbed Python SDK and HTTP Contract preview console with recessed #06131A code body.",
       "html": "<div class=\"ds-console\"><div class=\"ds-console-bar\"><button class=\"ds-console-tab ds-console-tab-active\">Python SDK</button><button class=\"ds-console-tab\">HTTP Contract</button></div><pre class=\"ds-console-pre\"><code>api.create_session(...)</code></pre></div>",
       "css": ".ds-console { border: 1px solid #163341; border-radius: 8px; background: #06131A; overflow: hidden; } .ds-console-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #163341; background: #0D212C; } .ds-console-tab { padding: 5px 11px; border-radius: 4px; border: 1px solid #163341; background: #06131A; color: #B6C7CF; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; } .ds-console-tab-active { background: #351D22; border-color: #FF4438; color: #FFFFFF; } .ds-console-pre { margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #DCE9EF; }"
+    },
+    {
+      "name": "Site Footer",
+      "kind": "nav",
+      "refersTo": "panel",
+      "description": "Global #07151D 4-column footer linking Overview, Tracker, lifecycle anchors, OpenAPI docs, and engine guardrails.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-grid\"><div>WorkZen</div><div>Product</div><div>Developer API</div><div>Guardrails</div></div></footer>",
+      "css": ".ds-footer { border-top: 1px solid #163341; background: #07151D; padding: 32px 24px 20px; color: #B6C7CF; font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; } .ds-footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }"
     }
   ],
   "narrative": {
@@ -261,6 +269,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "b5f8235bca2c971c69cda2cc9ce8b91788ba3ee46aa72db85ac960be7fbad1f7"
+    "digest": "2e8759f9928e478bd69a583900d6719a4ff3da614182c6b3cc75e4d9ec430b29"
   }
 }

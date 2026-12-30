@@ -346,7 +346,7 @@ export default function LandingPage({
         </div>
       </section>
 
-      <section className="landing-section" aria-labelledby="rules-heading">
+      <section id="rules" className="landing-section" aria-labelledby="rules-heading">
         <div className="section-intro">
           <h2 id="rules-heading">Server-enforced deep work rules</h2>
           <p>
@@ -403,7 +403,7 @@ export default function LandingPage({
         </div>
       </section>
 
-      <section className="landing-section sdk-split" aria-labelledby="sdk-heading">
+      <section id="sdk" className="landing-section sdk-split" aria-labelledby="sdk-heading">
         <div className="sdk-copy">
           <h2 id="sdk-heading">OpenAPI contract &amp; generated Python SDK</h2>
           <p>
