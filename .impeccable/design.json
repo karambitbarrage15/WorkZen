@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T17:30:00Z",
+  "title": "Design System: WorkZen — Deep Work Session Tracker",
+  "extensions": {
+    "colorMeta": {
+      "canvas-teal": {
+        "role": "neutral",
+        "displayName": "Midnight Oceanic Ground",
+        "canonical": "#091A23",
+        "tonalRamp": [
+          "#040C10",
+          "#07151D",
+          "#091A23",
+          "#0D212C",
+          "#122B38",
+          "#1D4152",
+          "#476979",
+          "#B6C7CF"
+        ]
+      },
+      "surface-teal": {
+        "role": "neutral",
+        "displayName": "Workbench Surface Teal",
+        "canonical": "#0D212C",
+        "tonalRamp": [
+          "#06131A",
+          "#091A23",
+          "#0D212C",
+          "#122B38",
+          "#1D4152",
+          "#2D4754",
+          "#6F8D9B",
+          "#D7EEF9"
+        ]
+      },
+      "crimson": {
+        "role": "primary",
+        "displayName": "Redis Signal Crimson",
+        "canonical": "#FF4438",
+        "tonalRamp": [
+          "#281418",
+          "#351D22",
+          "#4A252D",
+          "#8F2720",
+          "#CC362C",
+          "#FF4438",
+          "#FF7A70",
+          "#FFD6D3"
+        ]
+      },
+      "volt": {
+        "role": "secondary",
+        "displayName": "Active Volt Lime",
+        "canonical": "#DCFF1E",
+        "tonalRamp": [
+          "#1B2710",
+          "#2E4514",
+          "#4E7818",
+          "#7FB81C",
+          "#B0E31E",
+          "#DCFF1E",
+          "#EAFF6E",
+          "#F7FFCC"
+        ]
+      },
+      "cyan": {
+        "role": "tertiary",
+        "displayName": "Telemetry Cyan",
+        "canonical": "#38BDF8",
+        "tonalRamp": [
+          "#091822",
+          "#0F2838",
+          "#14425E",
+          "#196794",
+          "#2192CE",
+          "#38BDF8",
+          "#7DD3FC",
+          "#E0F2FE"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Grace Amber",
+        "canonical": "#FBBF24",
+        "tonalRamp": [
+          "#231E0D",
+          "#3B2F10",
+          "#614914",
+          "#926C18",
+          "#C8951D",
+          "#FBBF24",
+          "#FCD34D",
+          "#FEF3C7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Topbar Headline",
+        "purpose": "Single-line application header aligned with the primary focus bench."
+      },
+      "section-title": {
+        "displayName": "Panel Section Heading",
+        "purpose": "Section headings for Open Sessions, Scheduler, Summary, and History."
+      },
+      "body": {
+        "displayName": "Body & Controls",
+        "purpose": "Form controls, descriptions, and empty-state guidance."
+      },
+      "label": {
+        "displayName": "Control Label",
+        "purpose": "Field labels, buttons, and filter chips."
+      },
+      "mono-clock": {
+        "displayName": "Live Countdown Clock",
+        "purpose": "Tabular-numeral active countdown display."
+      },
+      "mono-data": {
+        "displayName": "Measurement Readout",
+        "purpose": "Elapsed seconds, durations, pause counts, and UTC/local timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Flat tonal layering separated exclusively by 1px #163341 and #2D4754 structural borders."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-control",
+        "value": "160ms ease",
+        "purpose": "Background and border transitions on buttons, inputs, and filter pills."
+      },
+      {
+        "name": "ease-progress",
+        "value": "350ms ease",
+        "purpose": "Horizon grace rail width progress as elapsed time advances."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "540px"
+      },
+      {
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Redis-style dark crimson button with 1px #FF4438 perimeter border for primary lifecycle commits.",
+      "html": "<button class=\"ds-btn-primary\">Schedule Session</button>",
+      "css": ".ds-btn-primary { background: #351D22; color: #FFFFFF; border: 1px solid #FF4438; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; } .ds-btn-primary:hover { background: #4A252D; } .ds-btn-primary:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Muted deep-teal button for pause and secondary actions.",
+      "html": "<button class=\"ds-btn-secondary\">Pause</button>",
+      "css": ".ds-btn-secondary { background: #163341; color: #F5F9FA; border: 1px solid #2D4754; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-btn-secondary:hover { background: #1D4152; border-color: #3E6072; } .ds-btn-secondary:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; }"
+    },
+    {
+      "name": "Complete Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Emerald-bordered action button for manually finishing an active focus session.",
+      "html": "<button class=\"ds-btn-success\">Complete</button>",
+      "css": ".ds-btn-success { background: #103227; color: #D7FFF0; border: 1px solid #2EE59D; border-radius: 5px; padding: 9px 15px; font-family: 'Space Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; } .ds-btn-success:hover { background: #164436; } .ds-btn-success:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; }"
+    },
+    {
+      "name": "Session Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed #06131A text/duration input with crisp border focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"e.g., Implement API endpoints\" />",
+      "css": ".ds-input { width: 100%; background: #06131A; color: #F5F9FA; border: 1px solid #2D4754; border-radius: 5px; padding: 9px 11px; font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; } .ds-input::placeholder { color: #829CA8; } .ds-input:focus-visible { outline: 2px solid #FF4438; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "button-secondary",
+      "description": "Monospace uppercase lifecycle badge (shown in active volt state).",
+      "html": "<span class=\"ds-badge-active\">ACTIVE</span>",
+      "css": ".ds-badge-active { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(220, 255, 30, 0.55); background: #1B2710; color: #DCFF1E; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; }"
+    },
+    {
+      "name": "Horizon Grace Rail",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Inset telemetry bar comparing elapsed duration against planned end and the +10% overdue threshold.",
+      "html": "<div class=\"ds-horizon\"><div class=\"ds-horizon-fill\" style=\"width:62%\"></div><div class=\"ds-horizon-marker\" style=\"left:90.91%\"></div></div>",
+      "css": ".ds-horizon { position: relative; height: 8px; border-radius: 999px; background: #132C39; overflow: hidden; } .ds-horizon-fill { height: 100%; border-radius: 999px; background: #DCFF1E; } .ds-horizon-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #F5F9FA; opacity: 0.65; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Redis Telemetry Workbench",
+    "overview": "WorkZen treats deep work tracking as an engineering instrumentation surface rather than a generic light-mode SaaS dashboard. Grounded in deep oceanic midnight teal (#091A23), every functional region sits on flat #0D212C surfaces divided by crisp 1px teal hairlines (#163341) without drop shadows, decorative gradients, or nested card boxes.\n\nInteraction clarity comes from restrained contrast: primary actions use Redis's dark crimson fill (#351D22) framed by a razor-sharp #FF4438 border, active timers and completion rates pulse in Volt Lime (#DCFF1E), and all live counters, timestamps, and durations lock to tabular JetBrains Mono digits so numbers never jitter while ticking.",
+    "keyCharacteristics": [
+      "Deep oceanic teal ground (#091A23) with zero drop shadows and explicit 1px structural borders (#163341 and #2D4754).",
+      "Asymmetric two-column Operate layout (1.4fr / 0.9fr on desktop) keeping the active/paused Focus Bench alongside the Schedule Composer and above the full-width Telemetry Summary and History Ledger.",
+      "Self-hosted variable Space Grotesk for UI hierarchy paired with tabular JetBrains Mono for clocks, durations, counts, and timestamps.",
+      "Signature Horizon Grace Rail displaying elapsed time relative to planned duration and the exact +10% completion deadline."
+    ],
+    "rules": [
+      {
+        "name": "The Flat Border Rule",
+        "body": "Separate surfaces with 1px borders (#163341 or #2D4754) and tonal value shifts (#06131A vs. #0D212C vs. #091A23), never drop shadows or one-sided border stripes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Restrained Crimson Rule",
+        "body": "Reserve #FF4438 borders and #351D22 fills for primary commit actions (Schedule Session, Start, Resume, Confirm Pause, active filter/preset chip) and critical interrupted/error alerts.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use Space Grotesk for all UI copy and restrict JetBrains Mono (tabular-nums) to live timers, counts, durations, and timestamps.",
+      "Do keep panels flat (#0D212C, 1px solid #163341, 0 box-shadow) and separate internal sections with hairline dividers instead of nested cards.",
+      "Do align the top bar h1 edge directly with the primary panel heading (24px container padding + 24px left rail on desktop).",
+      "Do use full 1px perimeter borders on banners, notices, and badges rather than single-sided accent stripes."
+    ],
+    "donts": [
+      "Don't add decorative CSS grid-line gradients, drop shadows, gradient text, or glass blur backdrops onto the #091A23 canvas.",
+      "Don't use generic light-mode gray/white card stacks, emoji icons, or kickers/eyebrows above section titles.",
+      "Don't add !important utility overrides or allow unaligned orphan cells in responsive summary grids."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "adb3ef3bee2f3231fb3437977160f950fa90bece59514ab6ba3d422d883d88a4"
+  }
+}
