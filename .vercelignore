@@ -14,3 +14,5 @@ deepwork.db
 *.db-wal
 *.db-shm
 tmp_*.db
+.env*
+.vercel/
