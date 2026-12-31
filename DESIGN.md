@@ -173,7 +173,7 @@ Flat tonal paper layering with **no box shadows** across panels, buttons, inputs
 
 - **Subtle chips & badges**: `4px` radius (`rounded.xs`) on duration preset chips, status badges, and outcome filter pills.
 - **Interactive controls**: `5px` radius (`rounded.sm`) on buttons, inputs, telemetry gauge inset, and bar tracks.
-- **Panels & grouped ledgers**: `8px` radius (`rounded.lg`) on `.panel`, `.rules-ledger`, and `.code-console` (`6px` on `.hero-proof-strip`, `.stats-ledger`, `.banner`).
+- **Panels & grouped ledgers**: `8px` radius (`rounded.lg`) on `.panel` and `.code-console` (`6px` on `.stats-ledger`, `.banner`), while landing proof metrics, rules, and closing CTA use unboxed open hairline rules directly on the `#FBF8F3` topographic canvas.
 - **Live status indicator**: `999px` pill (`rounded.pill`) strictly for `.live-pill` and `.horizon-track`.
 
 ## Components
@@ -181,8 +181,8 @@ Flat tonal paper layering with **no box shadows** across panels, buttons, inputs
 - **Top Navigation Bar (`.topbar`, `.topbar-nav`, `.nav-link`)**: Sticky `#F3ECE0` band (`97%` opacity, `1px solid #D8CEBE` bottom rule) with `Overview` (`/`), `Rules` (`/#rules`), `SDK` (`/#sdk`), `API Docs` (`/docs`), and `Tracker` (`/app`) links (`#FFFFFF` + `1px solid #D8CEBE` active state), `.live-pill`, and primary/refresh CTA.
 - **Topographic Terrain Background (`.terrain-background`, `TerrainBackground`)**: Fixed full-viewport `640x400` slice SVG vector contours in `#221D18` (`0.16` stroke-opacity) + `#B45309` highlight contour lines (`0.48–0.55` stroke-opacity) behind workspace chrome.
 - **Primary & Secondary Buttons**: Primary `.btn-primary` uses solid `#B45309` fill (`#FFFFFF` text, hover `#92400E`); Secondary uses `#EFE8DC` fill (`1px solid #B5A792`, `#221D18` ink); Complete uses `#E3F5EB` / `#15803D` / `#14532D`.
-- **Proof Strip & Rules Ledger (`.hero-proof-strip`, `.rules-ledger`, `.rule-head`)**: White `#FFFFFF` multi-column grids separated by `1px` `#D8CEBE` gutters; heading-first `h3` with inline `#0F766E` Forest Teal rule tag and `#F9F5EE` monospace trace line below.
-- **Interactive SDK / Contract Console (`.code-console`, `.code-tab`)**: Warm paper `#FDFBF7` code block (`1px solid #D8CEBE`, `8px` radius) with `#FFFFFF` header bar, `#B45309` active tab, and Copy control.
+- **Proof Strip & Asymmetric Rules Showcase (`.hero-proof-strip`, `.rules-showcase`, `.rules-spec-list`, `.rule-row`)**: Open hairline-separated telemetry bar and 2-column asymmetric spec layout (`0.82fr / 1.18fr` desktop split) directly over the topographic canvas — zero outer cards and zero inner boxed code pills, pairing heading-first `h3` with inline `#0F766E` Forest Teal rule tokens and unboxed `#B45309` monospace traces.
+- **Interactive SDK / Contract Console (`.code-console`, `.code-tab`)**: Warm paper `#FDFBF7` code block (`1px solid #D8CEBE`, `8px` radius) with `#FFFFFF` underline-tab bar (`border-bottom: 2px solid #B45309` on active tab) and borderless ghost Copy control.
 - **Global Site Footer (`.site-footer`, `.footer-grid`, `.footer-bottom`)**: `#F3ECE0` 4-column desktop band (`1.5fr 1fr 1fr 1fr`, `1fr` below `960px`) linking `Overview`, `Session Tracker`, `Lifecycle Rules`, `Python SDK Guide`, `Swagger UI (/docs)`, `OpenAPI 3.1 Schema`, `GitHub Repository`, and `Engine Guardrails`.
 
 ## Do's and Don'ts

@@ -201,20 +201,20 @@
       "css": ".ds-horizon { position: relative; height: 8px; border-radius: 999px; background: #D8CEBE; overflow: hidden; } .ds-horizon-fill { height: 100%; border-radius: 999px; background: #0F766E; } .ds-horizon-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #221D18; opacity: 0.65; }"
     },
     {
-      "name": "Rules Ledger Column",
-      "kind": "card",
+      "name": "Rules Spec Row",
+      "kind": "custom",
       "refersTo": "panel",
-      "description": "Paper surface rule cell pairing heading-first typography with Deep Forest Teal limit tag and formula box.",
-      "html": "<div class=\"ds-rule-col\"><div class=\"ds-rule-head\"><h3 class=\"ds-rule-title\">Bounded interruption tracking</h3><span class=\"ds-rule-token\">MAX 3 PAUSES</span></div><code class=\"ds-rule-trace\">active -&gt; pause #4 -&gt; interrupted</code></div>",
-      "css": ".ds-rule-col { background: #FFFFFF; border: 1px solid #D8CEBE; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-family: 'Space Grotesk', sans-serif; } .ds-rule-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; } .ds-rule-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: #221D18; } .ds-rule-token { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: #0F766E; } .ds-rule-trace { padding: 8px 10px; border-radius: 4px; border: 1px solid #D8CEBE; background: #F9F5EE; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #B45309; }"
+      "description": "Unboxed hairline-separated specification row directly on the topographic canvas with heading-first typography, Forest Teal rule token, and inline Copper trace.",
+      "html": "<div class=\"ds-rule-row\"><div class=\"ds-rule-head\"><h3 class=\"ds-rule-title\">Bounded interruption tracking</h3><span class=\"ds-rule-token\">MAX 3 PAUSES</span></div><code class=\"ds-rule-trace\">active -&gt; pause #4 -&gt; interrupted</code></div>",
+      "css": ".ds-rule-row { padding: 18px 0; border-bottom: 1px solid #D8CEBE; display: flex; flex-direction: column; gap: 8px; font-family: 'Space Grotesk', sans-serif; } .ds-rule-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; } .ds-rule-title { margin: 0; font-size: 1.06rem; font-weight: 700; color: #221D18; } .ds-rule-token { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; color: #0F766E; } .ds-rule-trace { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #B45309; }"
     },
     {
       "name": "SDK Code Console",
       "kind": "custom",
       "refersTo": "panel",
-      "description": "Warm porcelain #FDFBF7 tabbed Python SDK and HTTP Contract preview console.",
+      "description": "Warm porcelain #FDFBF7 Python SDK and HTTP Contract preview console with clean underline tabs.",
       "html": "<div class=\"ds-console\"><div class=\"ds-console-bar\"><button class=\"ds-console-tab ds-console-tab-active\">Python SDK</button><button class=\"ds-console-tab\">HTTP Contract</button></div><pre class=\"ds-console-pre\"><code>api.create_session(...)</code></pre></div>",
-      "css": ".ds-console { border: 1px solid #D8CEBE; border-radius: 8px; background: #FDFBF7; overflow: hidden; } .ds-console-bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #D8CEBE; background: #FFFFFF; } .ds-console-tab { padding: 5px 11px; border-radius: 4px; border: 1px solid #D8CEBE; background: #EFE8DC; color: #483F36; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; } .ds-console-tab-active { background: #B45309; border-color: #B45309; color: #FFFFFF; } .ds-console-pre { margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #221D18; }"
+      "css": ".ds-console { border: 1px solid #D8CEBE; border-radius: 8px; background: #FDFBF7; overflow: hidden; } .ds-console-bar { display: flex; gap: 18px; padding: 0 16px; border-bottom: 1px solid #D8CEBE; background: #FFFFFF; } .ds-console-tab { padding: 12px 2px; border: none; border-bottom: 2px solid transparent; background: transparent; color: #483F36; font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 600; cursor: pointer; } .ds-console-tab-active { border-bottom-color: #B45309; color: #B45309; } .ds-console-pre { margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #221D18; }"
     },
     {
       "name": "Site Footer",
@@ -259,6 +259,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "74d9d5d376a318101633b22d24883a39bffbffeecfd63092e70b41b3ab5fdcc1"
+    "digest": "58eab1a61a45f07e4a317a1941583c1e8b473bcfea57f91354b87c48db886d90"
   }
 }
