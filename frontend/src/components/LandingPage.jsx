@@ -346,17 +346,20 @@ export default function LandingPage({
         </div>
       </section>
 
-      <section id="rules" className="landing-section" aria-labelledby="rules-heading">
-        <div className="section-intro">
+      <section id="rules" className="landing-section rules-showcase" aria-labelledby="rules-heading">
+        <div className="rules-intro">
           <h2 id="rules-heading">Server-enforced deep work rules</h2>
           <p>
             Every state transition runs inside a serialized database
             transaction — never client-side timer math alone.
           </p>
+          <p className="rules-flow mono">
+            scheduled -&gt; active &lt;-&gt; paused (1–3) -&gt; completed / overdue / interrupted / abandoned
+          </p>
         </div>
 
-        <div className="rules-ledger">
-          <article className="rule-column">
+        <div className="rules-spec-list">
+          <article className="rule-row">
             <div className="rule-head">
               <h3>Bounded interruption tracking</h3>
               <span className="rule-token mono">MAX 3 PAUSES</span>
@@ -371,7 +374,7 @@ export default function LandingPage({
             </code>
           </article>
 
-          <article className="rule-column">
+          <article className="rule-row">
             <div className="rule-head">
               <h3>Strict 10% grace deadline</h3>
               <span className="rule-token mono">+10% GRACE</span>
@@ -386,7 +389,7 @@ export default function LandingPage({
             </code>
           </article>
 
-          <article className="rule-column">
+          <article className="rule-row">
             <div className="rule-head">
               <h3>Automatic pause abandonment</h3>
               <span className="rule-token mono">1X TIMEOUT</span>
@@ -467,7 +470,7 @@ export default function LandingPage({
         </div>
       </section>
 
-      <section className="panel closing-cta" aria-labelledby="closing-heading">
+      <section className="closing-cta" aria-labelledby="closing-heading">
         <div>
           <h2 id="closing-heading">Ready for your next focused block?</h2>
           <p className="panel-subcopy">
