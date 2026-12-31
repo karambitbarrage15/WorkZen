@@ -8,7 +8,7 @@ A full-stack system to schedule, start, pause, resume, and complete focused deep
 .
 ├── main.py                  # FastAPI entry point, lifespan reconciliation, CORS, error handlers
 ├── app/
-│   ├── db.py                # SQLite engine, PRAGMA hooks, BEGIN IMMEDIATE helper, DI deps
+│   ├── db.py                # SQLAlchemy engine (local SQLite + PRAGMA/BEGIN IMMEDIATE; optional Postgres URL)
 │   ├── domain.py            # SessionStatus enum, pure lifecycle rules, deadlines, summary math
 │   ├── models.py            # SQLAlchemy ORM mappings and UTCDateTime TypeDecorator
 │   ├── repository.py        # Transactional queries, pause aggregates, updates
@@ -80,7 +80,8 @@ From the repository root:
 
 This opens two separate console windows (**Deep Work API** and **Deep Work UI**) showing live logs for each service:
 
-- **Frontend UI**: http://localhost:3000
+- **Frontend UI (Overview Landing Page)**: http://localhost:3000/ (includes Quick-Start Focus Console, rules ledger, and Python SDK / HTTP snippets)
+- **Session Tracker Workbench**: http://localhost:3000/app
 - **Backend API**: http://localhost:8000
 - **Swagger UI**: http://localhost:8000/docs
 - **OpenAPI Schema**: http://localhost:8000/openapi.json
@@ -175,14 +176,12 @@ npm --prefix frontend run build
 - [x] `.\setupdev.bat` — installs backend deps, `./deepwork_sdk`, applies `alembic upgrade head`, and installs frontend packages cleanly.
 - [x] `env\Scripts\python.exe -m pip check` — `No broken requirements found.`
 - [x] `env\Scripts\python.exe -m pytest -q` — `52 passed` (`35` tests in `tests/` + `17` generated tests in `deepwork_sdk/test/`).
-- [x] `npm --prefix frontend run build` — `vite build` succeeded (`95 modules transformed`).
+- [x] `npm --prefix frontend run build` — `vite build` succeeded (`97 modules transformed`).
 
-### Interactive Browser Checklist (Chrome)
+### Interactive Browser Checklist (Chrome / Playwright E2E)
 
-- [ ] Open `http://localhost:3000`, `http://localhost:8000/docs`, and `http://localhost:8000/openapi.json`; confirm all 6 operations appear and initial sample stats match (`4` closed sessions, `1` scheduled session, `7` pauses, `50%` completion rate, and 4 equal outcome bars).
-- [ ] Schedule, start, pause with a reason, resume, and complete a session; verify elapsed duration, `1` pause, and updated outcome chart.
-- [ ] Reload the page while `active` and while `paused`; confirm live countdown and abandonment timeout persist.
-- [ ] Submit blank title, whitespace-only reason, and invalid duration; confirm inline errors appear without creating or mutating records.
-- [ ] Pause and resume 3 times, then submit a 4th pause; confirm immediate move to History as `interrupted` with `4` pauses.
-- [ ] Pause a 1-minute session for a full minute (`abandoned` cannot resume) and complete a 1-minute session after 66 seconds (`overdue` after manual completion).
-- [ ] Open an active session in two tabs, pause in one, return to the other to verify focus refresh and HTTP `409` recovery, and check Chrome DevTools for unexpected errors.
+- [x] Open `http://localhost:3000/`, `http://localhost:3000/app`, `http://localhost:8000/docs`, and `http://localhost:8000/openapi.json`; confirm all 6 operations appear and initial sample stats match (`4` closed sessions, `1` scheduled session, `7` pauses, `50%` completion rate, and 4 equal outcome bars).
+- [x] Schedule (via Quick Schedule on `/` or Composer on `/app`), start, pause with a reason, resume, and complete a session; verify elapsed duration, `1` pause, updated History row, and outcome filter pills.
+- [x] Reload `/app` while `active` and while `paused`; confirm live countdown and abandonment timeout notice persist.
+- [x] Submit blank title and blank/whitespace-only pause reason; confirm inline validation errors appear without mutating records or producing console/5xx errors.
+- [ ] Manual spot-check in browser (already covered in `tests/test_api.py`): pause and resume 3 times then submit a 4th pause (`interrupted`), wait 1 full planned duration while paused (`abandoned` / HTTP `409`), complete after `+10%` grace (`overdue`), and pause in a second tab to trigger focus refresh + HTTP `409` recovery.
